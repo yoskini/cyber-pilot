@@ -24,7 +24,7 @@ from urllib.request import Request, urlopen
 from cypilot_proxy.resolve import get_cache_dir, get_version_file
 
 # GitHub repository for skill bundle releases
-GITHUB_OWNER = "cyberfabric"
+GITHUB_OWNER = "constructorfabric"
 GITHUB_REPO = "cyber-pilot"
 GITHUB_API_BASE = f"https://api.github.com/repos/{GITHUB_OWNER}/{GITHUB_REPO}"
 USER_AGENT = "cypilot-proxy/3.0"

@@ -9,7 +9,7 @@ patterns = [
 ]
 
 [[ignore]]
-reason = "Extracted to cyberfabric/cyber-pilot-kit-sdlc per cpt-cypilot-adr-extract-sdlc-kit"
+reason = "Extracted to constructorfabric/cyber-pilot-kit-sdlc per cpt-cypilot-adr-extract-sdlc-kit"
 patterns = [
   "architecture/features/sdlc-kit.md",
   "architecture/features/pr-workflows.md",

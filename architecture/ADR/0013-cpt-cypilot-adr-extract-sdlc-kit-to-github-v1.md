@@ -31,7 +31,7 @@ decision-makers: project maintainer
 
 ## Context and Problem Statement
 
-The SDLC kit (`kits/sdlc/`) is currently bundled inside the Cypilot tool repository (`cyberfabric/cyber-pilot`). This creates tight coupling between the tool and its primary content package: every kit content change (template update, checklist refinement, new artifact kind) requires a Cypilot release, the `cpt update` command must handle both tool updates and kit updates in the same pipeline, and users cannot install or update the kit independently of the tool.
+The SDLC kit (`kits/sdlc/`) is currently bundled inside the Cypilot tool repository (`constructorfabric/cyber-pilot`). This creates tight coupling between the tool and its primary content package: every kit content change (template update, checklist refinement, new artifact kind) requires a Cypilot release, the `cpt update` command must handle both tool updates and kit updates in the same pipeline, and users cannot install or update the kit independently of the tool.
 
 The SDLC kit is a domain-specific content package — Markdown templates, checklists, rules, examples, TOML constraints, and workflow files. It has no code dependency on the Cypilot core; it is purely a file package consumed by the core's generic kit infrastructure. The current architecture already treats kits as pluggable file packages (per `cpt-cypilot-adr-remove-blueprint-system`), but the bundling contradicts this design by shipping the only kit inside the tool itself.
 
@@ -49,7 +49,7 @@ The question is: should the SDLC kit live in a separate repository with its own 
 ## Considered Options
 
 1. **Keep SDLC Kit Bundled** — retain the kit inside the Cypilot repository, ship kit files as part of the tool
-2. **Extract Kit to GitHub Repo with GitHub Releases Versioning** — move the kit to `cyberfabric/cyber-pilot-kit-sdlc`, install via `cpt kit install`, version via GitHub tags/releases, store source and version in `core.toml`
+2. **Extract Kit to GitHub Repo with GitHub Releases Versioning** — move the kit to `constructorfabric/cyber-pilot-kit-sdlc`, install via `cpt kit install`, version via GitHub tags/releases, store source and version in `core.toml`
 3. **Extract Kit to Separate Package Registry (PyPI/npm)** — publish the kit as a package on a package registry
 
 ## Decision Outcome
@@ -72,9 +72,9 @@ Chosen option: **Option 2 — Extract Kit to GitHub Repo with GitHub Releases Ve
 Confirmed when:
 
 - `kits/sdlc/` directory is removed from the Cypilot repository
-- `cyberfabric/cyber-pilot-kit-sdlc` repository contains the full SDLC kit with GitHub release v1.0.0
-- `cpt kit install --github cyberfabric/cyber-pilot-kit-sdlc` installs the kit from GitHub
-- `core.toml` kit section stores `source = "github:cyberfabric/cyber-pilot-kit-sdlc"` and `version = "v1.0.0"`
+- `constructorfabric/cyber-pilot-kit-sdlc` repository contains the full SDLC kit with GitHub release v1.0.0
+- `cpt kit install --github constructorfabric/cyber-pilot-kit-sdlc` installs the kit from GitHub
+- `core.toml` kit section stores `source = "github:constructorfabric/cyber-pilot-kit-sdlc"` and `version = "v1.0.0"`
 - `cpt update` no longer touches kit files — only updates the tool skill
 - `cpt init` prompts to install the SDLC kit inline (`[a]ccept / [d]ecline`); if accepted, downloads and installs immediately
 - Migration from versions < 3.0.8 automatically converts the bundled kit to GitHub source v1.0.0
@@ -98,7 +98,7 @@ Retain the kit inside the Cypilot repository. Kit files ship as part of the tool
 
 ### Option 2: Extract Kit to GitHub Repo with GitHub Releases Versioning
 
-Move the kit to `cyberfabric/cyber-pilot-kit-sdlc`. Install via `cpt kit install`. Version via GitHub tags.
+Move the kit to `constructorfabric/cyber-pilot-kit-sdlc`. Install via `cpt kit install`. Version via GitHub tags.
 
 * Good, because maximum separation — tool repo contains zero domain-specific content
 * Good, because GitHub releases provide versioning, changelogs, and download URLs natively
@@ -123,8 +123,8 @@ Publish the kit as a package on PyPI or npm.
 
 | Area | Before | After |
 |------|--------|-------|
-| `kits/sdlc/` | Bundled in repo | Removed — lives in `cyberfabric/cyber-pilot-kit-sdlc` |
-| `core.toml` kit section | `format`, `path`, `version` | Adds `source` field (e.g., `"github:cyberfabric/cyber-pilot-kit-sdlc"`) |
+| `kits/sdlc/` | Bundled in repo | Removed — lives in `constructorfabric/cyber-pilot-kit-sdlc` |
+| `core.toml` kit section | `format`, `path`, `version` | Adds `source` field (e.g., `"github:constructorfabric/cyber-pilot-kit-sdlc"`) |
 | `cpt update` | Updates tool + kits | Updates tool only; recommends kit updates if available |
 | `cpt init` | Installs bundled kits | Prompts `Install SDLC kit? [a]ccept [d]ecline`; downloads from GitHub if accepted |
 | `cpt kit install` | From local/cache source only | Supports `--github <owner/repo>` for GitHub sources |
@@ -137,7 +137,7 @@ Publish the kit as a package on PyPI or npm.
 | Step | Description |
 |------|-------------|
 | 1 | During `cpt update`, detect bundled kit (no `source` field in `core.toml`) |
-| 2 | Add `source = "github:cyberfabric/cyber-pilot-kit-sdlc"` to kit section |
+| 2 | Add `source = "github:constructorfabric/cyber-pilot-kit-sdlc"` to kit section |
 | 3 | Set `version = "v1.0.0"` (current kit content matches this version) |
 | 4 | Kit files in `config/kits/sdlc/` remain unchanged — no file operations needed |
 | 5 | Display message: "SDLC kit migrated to GitHub source. Future updates: `cpt kit update sdlc`" |
@@ -146,7 +146,7 @@ Publish the kit as a package on PyPI or npm.
 
 ```toml
 [kits.sdlc]
-source = "github:cyberfabric/cyber-pilot-kit-sdlc"
+source = "github:constructorfabric/cyber-pilot-kit-sdlc"
 path = "config/kits/sdlc"
 version = "v1.0.0"
 ```
@@ -156,11 +156,11 @@ version = "v1.0.0"
 During `cpt init`, after creating core configs, the tool prompts:
 
 ```
-Install recommended SDLC kit (cyberfabric/cyber-pilot-kit-sdlc)? [a]ccept [d]ecline: 
+Install recommended SDLC kit (constructorfabric/cyber-pilot-kit-sdlc)? [a]ccept [d]ecline: 
 ```
 
 - **`[a]ccept`**: downloads the kit from GitHub, installs it into `config/kits/sdlc/`, registers in `core.toml`
-- **`[d]ecline`**: skips kit installation; user can install later via `cpt kit install --github cyberfabric/cyber-pilot-kit-sdlc`
+- **`[d]ecline`**: skips kit installation; user can install later via `cpt kit install --github constructorfabric/cyber-pilot-kit-sdlc`
 - **Non-interactive mode** (`--no-prompt`): skips the prompt (no kit installed)
 
 ## Traceability

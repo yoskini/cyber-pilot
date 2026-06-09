@@ -191,7 +191,7 @@
 | Init prompt | §3.6 (line 827) | "Install SDLC kit? [a]ccept [d]ecline" |
 | Update migration | §1.2 (line 159) | "migrates bundled kit references to GitHub sources...see `cpt-cypilot-adr-extract-sdlc-kit`" |
 | API contracts | §3.3 (line 737) | Kit commands EXTRACTED with ADR reference |
-| External kits | §3.2 (lines 693-697) | "SDLC Kit (`cyberfabric/cyber-pilot-kit-sdlc`)" |
+| External kits | §3.2 (lines 693-697) | "SDLC Kit (`constructorfabric/cyber-pilot-kit-sdlc`)" |
 
 **Result**: **FULLY REFLECTED** — despite "proposed" status, the DESIGN treats this as an implemented decision. See §4 finding #1.
 

@@ -46,7 +46,7 @@ This guide covers migrating a Cypilot v2 project (adapter-based, `artifacts.json
 
 1. **Update the CLI** to the latest version (`cpt migrate` uses the cached skill bundle, which the proxy updates automatically):
    ```bash
-   pipx install --force git+https://github.com/cyberfabric/cyber-pilot.git
+   pipx install --force git+https://github.com/constructorfabric/cyber-pilot.git
    ```
 2. **Commit or stash** any uncommitted changes in your project.
 3. **Verify v2 is detected** with a dry run:

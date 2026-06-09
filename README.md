@@ -3,10 +3,10 @@
  [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
   ![Version](https://img.shields.io/badge/version-3.9.0-green.svg)
   ![Python](https://img.shields.io/badge/python-3.11+-blue.svg)
- [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=cyberfabric_cyber-pilot&metric=coverage)](https://sonarcloud.io/summary/new_code?id=cyberfabric_cyber-pilot)
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=cyberfabric_cyber-pilot&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=cyberfabric_cyber-pilot)
-[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=cyberfabric_cyber-pilot&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=cyberfabric_cyber-pilot)
-[![Bugs](https://sonarcloud.io/api/project_badges/measure?project=cyberfabric_cyber-pilot&metric=bugs)](https://sonarcloud.io/summary/new_code?id=cyberfabric_cyber-pilot)
+ [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=constructorfabric_cyber-pilot&metric=coverage)](https://sonarcloud.io/summary/new_code?id=constructorfabric_cyber-pilot)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=constructorfabric_cyber-pilot&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=constructorfabric_cyber-pilot)
+[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=constructorfabric_cyber-pilot&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=constructorfabric_cyber-pilot)
+[![Bugs](https://sonarcloud.io/api/project_badges/measure?project=constructorfabric_cyber-pilot&metric=bugs)](https://sonarcloud.io/summary/new_code?id=constructorfabric_cyber-pilot)
  
 **Version**: 3.9.0
 
@@ -332,7 +332,7 @@ In practice, this creates clearer boundaries, earlier drift detection, and more 
 
     🖥️ **Terminal**:
     ```bash
-    pipx install git+https://github.com/cyberfabric/cyber-pilot.git
+    pipx install git+https://github.com/constructorfabric/cyber-pilot.git
     cpt --version
     ```
 
@@ -438,8 +438,8 @@ Recommended reading path: **README -> [Usage guide](guides/USAGE-GUIDE.md) -> [A
 
 If you think a workflow is unclear, instructions behave incorrectly, a script behaves incorrectly, or important corner cases are missing, please open a GitHub issue.
 
-- **Issues list:** [github.com/cyberfabric/cyber-pilot/issues](https://github.com/cyberfabric/cyber-pilot/issues)
-- **Create a new issue:** [github.com/cyberfabric/cyber-pilot/issues/new/choose](https://github.com/cyberfabric/cyber-pilot/issues/new/choose)
+- **Issues list:** [github.com/constructorfabric/cyber-pilot/issues](https://github.com/constructorfabric/cyber-pilot/issues)
+- **Create a new issue:** [github.com/constructorfabric/cyber-pilot/issues/new/choose](https://github.com/constructorfabric/cyber-pilot/issues/new/choose)
 
 The most useful issue reports usually include:
 

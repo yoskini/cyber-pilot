@@ -225,15 +225,15 @@ The DECOMPOSITION §3 dependency diagram matches the "Depends On" fields in the 
 
 | # | Feature | Extraction Marker | ADR Reference | External Repo | Status |
 |---|---------|-------------------|---------------|---------------|--------|
-| 2.4 | SDLC Kit & Artifact Pipeline | "EXTRACTED per `cpt-cypilot-adr-extract-sdlc-kit`" | ✅ | `cyberfabric/cyber-pilot-kit-sdlc` | **PROPERLY MARKED** |
-| 2.6 | PR Workflows | "EXTRACTED per `cpt-cypilot-adr-extract-sdlc-kit`" | ✅ | `cyberfabric/cyber-pilot-kit-sdlc` | **PROPERLY MARKED** |
-| 2.9 | Advanced SDLC Workflows | "EXTRACTED per `cpt-cypilot-adr-extract-sdlc-kit`" | ✅ | `cyberfabric/cyber-pilot-kit-sdlc` | **PROPERLY MARKED** |
+| 2.4 | SDLC Kit & Artifact Pipeline | "EXTRACTED per `cpt-cypilot-adr-extract-sdlc-kit`" | ✅ | `constructorfabric/cyber-pilot-kit-sdlc` | **PROPERLY MARKED** |
+| 2.6 | PR Workflows | "EXTRACTED per `cpt-cypilot-adr-extract-sdlc-kit`" | ✅ | `constructorfabric/cyber-pilot-kit-sdlc` | **PROPERLY MARKED** |
+| 2.9 | Advanced SDLC Workflows | "EXTRACTED per `cpt-cypilot-adr-extract-sdlc-kit`" | ✅ | `constructorfabric/cyber-pilot-kit-sdlc` | **PROPERLY MARKED** |
 
 All three extracted features:
 - Have blockquote markers starting with "> **EXTRACTED per..."
 - Reference the ADR `cpt-cypilot-adr-extract-sdlc-kit`
-- Name the external repository `cyberfabric/cyber-pilot-kit-sdlc`
-- Are listed in the dependency graph as "(EXTRACTED to cyberfabric/cyber-pilot-kit-sdlc)"
+- Name the external repository `constructorfabric/cyber-pilot-kit-sdlc`
+- Are listed in the dependency graph as "(EXTRACTED to constructorfabric/cyber-pilot-kit-sdlc)"
 - The Overview §1 mentions: "SDLC-specific features (F4, F6, F9) have been **extracted**"
 
 **Result**: All 3 extracted features are **explicitly and correctly marked**. No accidentally missing features.

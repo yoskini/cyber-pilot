@@ -126,7 +126,7 @@ Use the CLI install path below when you need to bootstrap the repository yoursel
 
 🖥️ **Terminal**:
 ```bash
-pipx install git+https://github.com/cyberfabric/cyber-pilot.git
+pipx install git+https://github.com/constructorfabric/cyber-pilot.git
 cpt --version
 ```
 
@@ -723,7 +723,7 @@ Canonical prompts:
 
 - 💬 `cypilot analyze: explain DESIGN.md` — pedagogical walkthrough of a local artifact (default mode = presentation; pick another at the prompt)
 - 💬 `cypilot analyze: explain REQ-001` — explain a registered Cypilot artifact by ID
-- 💬 `cypilot analyze: explain https://github.com/cyberfabric/DNA/pull/25` — fetch a GitHub PR via the Phase E0 access chain (MCP → skill → CLI → user fallback) and walk through it; for review-mode pick `2.review` at the prompt
+- 💬 `cypilot analyze: explain https://github.com/constructorfabric/DNA/pull/25` — fetch a GitHub PR via the Phase E0 access chain (MCP → skill → CLI → user fallback) and walk through it; for review-mode pick `2.review` at the prompt
 - 💬 `cypilot analyze: walk me through the auth flow as architect for new joiners` — explicit role + audience hint feeds the suggested default
 - 💬 `cypilot analyze: onboard me to this repo` — onboarding mode (suggested at prompt)
 - 💬 `cypilot analyze: quiz me on the data-model section of DESIGN.md` — socratic mode

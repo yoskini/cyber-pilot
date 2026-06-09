@@ -2356,7 +2356,7 @@ class TestCmdKitInstallGithubPath(unittest.TestCase):
                 ):
                     buf = io.StringIO()
                     with redirect_stdout(buf):
-                        rc = cmd_kit_install(["cyberfabric/cyber-pilot-kit-sdlc"])
+                        rc = cmd_kit_install(["constructorfabric/cyber-pilot-kit-sdlc"])
                 self.assertEqual(rc, 0)
                 out = json.loads(buf.getvalue())
                 self.assertIn(out["status"], ["PASS", "OK"])
@@ -2499,7 +2499,7 @@ class TestCmdKitUpdateCli(unittest.TestCase):
             toml_utils.dump({
                 "version": "1.0",
                 "project_root": "..",
-                "kits": {"sdlc": {"format": "Cypilot", "path": "config/kits/sdlc", "source": "github:cyberfabric/cyber-pilot-kit-sdlc"}},
+                "kits": {"sdlc": {"format": "Cypilot", "path": "config/kits/sdlc", "source": "github:constructorfabric/cyber-pilot-kit-sdlc"}},
             }, adapter / "config" / "core.toml")
 
             cwd = os.getcwd()

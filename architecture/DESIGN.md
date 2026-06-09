@@ -37,7 +37,7 @@ Cypilot uses a layered architecture with a thin global CLI proxy at the top, a d
 
 The system separates concerns into five layers: Global CLI Proxy (installation, caching, version management), Core Skill Engine (command routing, deterministic execution), Kit System (GitHub-based kit installation, domain-specific file packages: rules, templates, checklists, constraints, workflows), Config Management (structured config directory, schema validation), and Agent Integration (multi-agent entry point generation). Each layer has clear boundaries and communicates through well-defined interfaces.
 
-Each kit is a file package: a collection of artifact definitions (rules, checklists, templates, examples, constraints, workflows, scripts) installable from GitHub repositories and copied into the kit's config directory (default: `{cypilot_path}/config/kits/<slug>/`) during installation. Kit updates use file-level diff: each file in the new kit version is compared against the user's installed copy, and changed files are presented as unified diffs with interactive accept/decline/modify prompts. All kit files are user-editable and preserved across updates via interactive diff. The core knows about kits through registration in `{cypilot_path}/config/core.toml` (with `source` and `version` fields tracking the GitHub origin). Cypilot core does not bundle any domain-specific kits — all kits are external packages. During `cpt init`, the user is prompted to install the SDLC kit (`cyberfabric/cyber-pilot-kit-sdlc`) with `[a]ccept / [d]ecline`. A plugin system for custom hooks and CLI subcommands is planned for p2.
+Each kit is a file package: a collection of artifact definitions (rules, checklists, templates, examples, constraints, workflows, scripts) installable from GitHub repositories and copied into the kit's config directory (default: `{cypilot_path}/config/kits/<slug>/`) during installation. Kit updates use file-level diff: each file in the new kit version is compared against the user's installed copy, and changed files are presented as unified diffs with interactive accept/decline/modify prompts. All kit files are user-editable and preserved across updates via interactive diff. The core knows about kits through registration in `{cypilot_path}/config/core.toml` (with `source` and `version` fields tracking the GitHub origin). Cypilot core does not bundle any domain-specific kits — all kits are external packages. During `cpt init`, the user is prompted to install the SDLC kit (`constructorfabric/cyber-pilot-kit-sdlc`) with `[a]ccept / [d]ecline`. A plugin system for custom hooks and CLI subcommands is planned for p2.
 
 ### 1.2 Architecture Drivers
 
@@ -158,7 +158,7 @@ user_modifiable = false
 
 ##### SDLC Kit & Related Requirements (EXTRACTED — External Package)
 
-> **EXTRACTED per `cpt-cypilot-adr-extract-sdlc-kit`**: The SDLC kit has been moved to a separate GitHub repository (`cyberfabric/cyber-pilot-kit-sdlc`). All SDLC-specific design responses (kit plugin, artifact validation, PR review workflow) are now owned by the kit's own repository. Cypilot core prompts to install this kit during `cpt init` with `[a]ccept / [d]ecline`. The core Validator component provides generic structural and cross-artifact validation for any installed kit's artifacts.
+> **EXTRACTED per `cpt-cypilot-adr-extract-sdlc-kit`**: The SDLC kit has been moved to a separate GitHub repository (`constructorfabric/cyber-pilot-kit-sdlc`). All SDLC-specific design responses (kit plugin, artifact validation, PR review workflow) are now owned by the kit's own repository. Cypilot core prompts to install this kit during `cpt init` with `[a]ccept / [d]ecline`. The core Validator component provides generic structural and cross-artifact validation for any installed kit's artifacts.
 
 ##### Version Detection and Updates
 
@@ -180,7 +180,7 @@ user_modifiable = false
 
 ##### Artifact Pipeline (EXTRACTED — External Package)
 
-> **EXTRACTED per `cpt-cypilot-adr-extract-sdlc-kit`**: The SDLC artifact pipeline is now defined by the SDLC kit (`cyberfabric/cyber-pilot-kit-sdlc`). Cypilot core provides generic generate/analyze workflows that work with any installed kit.
+> **EXTRACTED per `cpt-cypilot-adr-extract-sdlc-kit`**: The SDLC artifact pipeline is now defined by the SDLC kit (`constructorfabric/cyber-pilot-kit-sdlc`). Cypilot core provides generic generate/analyze workflows that work with any installed kit.
 
 ##### Artifact Blueprint (DEPRECATED)
 
@@ -210,7 +210,7 @@ user_modifiable = false
 
 ##### Remaining SDLC Requirements (EXTRACTED — External Package)
 
-> **EXTRACTED per `cpt-cypilot-adr-extract-sdlc-kit`**: All remaining SDLC-specific requirements (cross-artifact validation, PR status, code generation, brownfield support, feature lifecycle, PR config, quickstart guides) have been moved to the SDLC kit repository (`cyberfabric/cyber-pilot-kit-sdlc`). The core Validator provides generic cross-artifact validation for any installed kit's artifacts.
+> **EXTRACTED per `cpt-cypilot-adr-extract-sdlc-kit`**: All remaining SDLC-specific requirements (cross-artifact validation, PR status, code generation, brownfield support, feature lifecycle, PR config, quickstart guides) have been moved to the SDLC kit repository (`constructorfabric/cyber-pilot-kit-sdlc`). The core Validator provides generic cross-artifact validation for any installed kit's artifacts.
 
 ##### Utility Commands
 
@@ -289,7 +289,7 @@ The **Global CLI Proxy layer** (`cypilot` / `cpt`, installed via pipx) is a thin
 
 Below the proxy is the **Core Skill Engine layer** — the heart of the system. It owns the command router, JSON output serialization, SKILL.md, workflows, and the execution protocol. Three core components live here: the **Validator** (deterministic structural and cross-artifact checks), the **Traceability Engine** (ID scanning, resolution, and coverage analysis), and the **Config Manager** (schema-validated TOML config read/write with migration support; system identity sourced from `artifacts.toml`, kit registrations from `core.toml`). When delegation is requested, this layer remains the source of truth for rule resolution, plan compilation, validation contracts, and export metadata; external executors consume only the bounded delegated artifacts rather than the full adapter state.
 
-At the bottom is the **Kit layer**. The **Kit Manager** handles kit installation from GitHub repositories, registration (with source and version tracking), file-level diff updates, kit config relocation, and layout migration. Each kit is an independently installable file package. Cypilot core bundles no kits — during `cpt init`, the user is prompted to install the SDLC kit (`cyberfabric/cyber-pilot-kit-sdlc`) with `[a]ccept / [d]ecline`. A plugin system for custom hooks and CLI subcommands is planned for p2.
+At the bottom is the **Kit layer**. The **Kit Manager** handles kit installation from GitHub repositories, registration (with source and version tracking), file-level diff updates, kit config relocation, and layout migration. Each kit is an independently installable file package. Cypilot core bundles no kits — during `cpt init`, the user is prompted to install the SDLC kit (`constructorfabric/cyber-pilot-kit-sdlc`) with `[a]ccept / [d]ecline`. A plugin system for custom hooks and CLI subcommands is planned for p2.
 
 - [ ] `p3` - **ID**: `cpt-cypilot-tech-python-stdlib`
 
@@ -709,7 +709,7 @@ Does NOT own kit resource content — kit files are maintained directly. Does NO
 
 - `cpt-cypilot-component-skill-engine` — receives kit management commands
 - `cpt-cypilot-component-config-manager` — updates core.toml during kit registration
-- Installed kits (e.g., SDLC kit from `cyberfabric/cyber-pilot-kit-sdlc`) — managed by this component
+- Installed kits (e.g., SDLC kit from `constructorfabric/cyber-pilot-kit-sdlc`) — managed by this component
 
 #### Agent Generator
 
@@ -743,7 +743,7 @@ Does NOT maintain agent-specific state. Does NOT define SKILL extension content 
 
 The following kits are external packages that can be installed and managed by the Kit Manager:
 
-* SDLC Kit (`cyberfabric/cyber-pilot-kit-sdlc`): provides SDLC-specific workflows and validation rules
+* SDLC Kit (`constructorfabric/cyber-pilot-kit-sdlc`): provides SDLC-specific workflows and validation rules
 
 ### 3.3 API Contracts
 
@@ -786,7 +786,7 @@ The following kits are external packages that can be installed and managed by th
 
 **Kit Commands (SDLC) — EXTRACTED**:
 
-> **EXTRACTED per `cpt-cypilot-adr-extract-sdlc-kit`**: Kit-specific CLI subcommands are owned by their respective kits. The following commands are provided by the SDLC kit (`cyberfabric/cyber-pilot-kit-sdlc`) when installed:
+> **EXTRACTED per `cpt-cypilot-adr-extract-sdlc-kit`**: Kit-specific CLI subcommands are owned by their respective kits. The following commands are provided by the SDLC kit (`constructorfabric/cyber-pilot-kit-sdlc`) when installed:
 
 | Command | Description | Exit Code |
 |---------|-------------|-----------|
@@ -894,7 +894,7 @@ sequenceDiagram
         Skill Engine->>User: "Install SDLC kit? [a]ccept [d]ecline"
         alt user accepts
             User-->>Skill Engine: [a]ccept
-            Skill Engine->>Kit Manager: install kit from github:cyberfabric/cyber-pilot-kit-sdlc
+            Skill Engine->>Kit Manager: install kit from github:constructorfabric/cyber-pilot-kit-sdlc
             Kit Manager->>Kit Manager: download kit source
             alt manifest.toml present in kit source
                 Kit Manager->>Kit Manager: validate manifest.toml against kit-manifest.schema.json

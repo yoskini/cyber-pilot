@@ -62,7 +62,7 @@ The system is a single-layer generic engine:
 
 - **Core** — deterministic command engine, generic workflows (generate/analyze), multi-agent integrations, global CLI, project configuration management, extensible kit system with GitHub-based kit installation, ID/traceability infrastructure, and Cypilot DSL (CDSL) for behavioral specifications
 
-Domain-specific value is delivered by independently installable kits. The recommended SDLC kit (`cyberfabric/cyber-pilot-kit-sdlc`) provides an artifact-first development pipeline (PRD → DESIGN → ADR → DECOMPOSITION → FEATURE → CODE) with templates, checklists, examples, deterministic validation, cross-artifact consistency checks, and GitHub PR review/status workflows. Kits are external packages — Cypilot core contains no domain-specific content.
+Domain-specific value is delivered by independently installable kits. The recommended SDLC kit (`constructorfabric/cyber-pilot-kit-sdlc`) provides an artifact-first development pipeline (PRD → DESIGN → ADR → DECOMPOSITION → FEATURE → CODE) with templates, checklists, examples, deterministic validation, cross-artifact consistency checks, and GitHub PR review/status workflows. Kits are external packages — Cypilot core contains no domain-specific content.
 
 ### 1.2 Background / Problem Statement
 
@@ -518,7 +518,7 @@ The plugin MUST delegate all validation logic to the installed Cypilot CLI to en
 
 ### 5.2 SDLC Kit (EXTRACTED — External Package)
 
-> **EXTRACTED**: The SDLC kit has been extracted to a separate GitHub repository (`cyberfabric/cyber-pilot-kit-sdlc`). See ADR-0013 for details. All SDLC-specific functional requirements are now owned by the kit's own repository. Cypilot core knows only that the SDLC kit exists and is offered for installation during project initialization.
+> **EXTRACTED**: The SDLC kit has been extracted to a separate GitHub repository (`constructorfabric/cyber-pilot-kit-sdlc`). See ADR-0013 for details. All SDLC-specific functional requirements are now owned by the kit's own repository. Cypilot core knows only that the SDLC kit exists and is offered for installation during project initialization.
 >
 > All `cpt-cypilot-fr-sdlc-*` requirement IDs (pipeline, plugin, validation, cross-artifact, code-gen, brownfield, lifecycle, guides, pr-review, pr-status, pr-config) have been moved to the kit repository.
 
@@ -890,7 +890,7 @@ The plugin MUST delegate all validation logic to the installed Cypilot CLI to en
 
 **Flow**:
 
-1. User installs a kit from GitHub (e.g., cyberfabric/cyber-pilot-kit-sdlc)
+1. User installs a kit from GitHub (e.g., constructorfabric/cyber-pilot-kit-sdlc)
 2. Tool downloads the kit from the GitHub repository at the specified or latest version
 3. Tool asks for kit config output directory
 4. Tool copies all kit files from the downloaded source into the kit's config directory

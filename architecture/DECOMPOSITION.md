@@ -33,7 +33,7 @@ Cypilot DESIGN is decomposed into features organized around architectural layers
 **Decomposition Strategy**:
 - Features grouped by architectural layer and functional cohesion (related components together)
 - Dependencies minimize coupling between features — each feature is independently implementable given its dependencies
-- SDLC-specific features (F4, F6, F9) have been **extracted** to the SDLC kit repository (`cyberfabric/cyber-pilot-kit-sdlc`) per `cpt-cypilot-adr-extract-sdlc-kit`
+- SDLC-specific features (F4, F6, F9) have been **extracted** to the SDLC kit repository (`constructorfabric/cyber-pilot-kit-sdlc`) per `cpt-cypilot-adr-extract-sdlc-kit`
 - Core features (F1–F3, F5, F7–F8, F10–F15) cover all core functional requirements
 
 
@@ -246,7 +246,7 @@ Cypilot DESIGN is decomposed into features organized around architectural layers
 
 ### 2.4 SDLC Kit & Artifact Pipeline (EXTRACTED) ⏳ HIGH
 
-> **EXTRACTED per `cpt-cypilot-adr-extract-sdlc-kit`**: This feature has been moved to the SDLC kit repository (`cyberfabric/cyber-pilot-kit-sdlc`). All SDLC-specific scope, requirements, components, and data are now owned by the kit's own repository.
+> **EXTRACTED per `cpt-cypilot-adr-extract-sdlc-kit`**: This feature has been moved to the SDLC kit repository (`constructorfabric/cyber-pilot-kit-sdlc`). All SDLC-specific scope, requirements, components, and data are now owned by the kit's own repository.
 
 
 ### 2.5 [Agent Integration & Workflows](features/agent-integration.md) ✅ DONE
@@ -304,7 +304,7 @@ Cypilot DESIGN is decomposed into features organized around architectural layers
 
 ### 2.6 PR Workflows (EXTRACTED) ⏳ MEDIUM
 
-> **EXTRACTED per `cpt-cypilot-adr-extract-sdlc-kit`**: This feature has been moved to the SDLC kit repository (`cyberfabric/cyber-pilot-kit-sdlc`). PR review and status workflows are now provided by the SDLC kit as kit workflows.
+> **EXTRACTED per `cpt-cypilot-adr-extract-sdlc-kit`**: This feature has been moved to the SDLC kit repository (`constructorfabric/cyber-pilot-kit-sdlc`). PR review and status workflows are now provided by the SDLC kit as kit workflows.
 
 
 ### 2.7 [Version & Config Management](features/version-config.md) ⏳ MEDIUM
@@ -427,7 +427,7 @@ Cypilot DESIGN is decomposed into features organized around architectural layers
 
 ### 2.9 Advanced SDLC Workflows (EXTRACTED) ⏳ LOW
 
-> **EXTRACTED per `cpt-cypilot-adr-extract-sdlc-kit`**: This feature has been moved to the SDLC kit repository (`cyberfabric/cyber-pilot-kit-sdlc`). Code generation, brownfield support, feature lifecycle, PR config, and quickstart guides are now provided by the SDLC kit.
+> **EXTRACTED per `cpt-cypilot-adr-extract-sdlc-kit`**: This feature has been moved to the SDLC kit repository (`constructorfabric/cyber-pilot-kit-sdlc`). Code generation, brownfield support, feature lifecycle, PR config, and quickstart guides are now provided by the SDLC kit.
 
 
 ### 2.10 [V2 → V3 Migration](features/v2-v3-migration.md) ⏳ HIGH
@@ -866,7 +866,7 @@ cpt-cypilot-feature-core-infra
     │
     └─→ cpt-cypilot-feature-workspace ←── cpt-cypilot-feature-traceability-validation
 
-    (EXTRACTED to cyberfabric/cyber-pilot-kit-sdlc:)
+    (EXTRACTED to constructorfabric/cyber-pilot-kit-sdlc:)
     cpt-cypilot-feature-sdlc-kit
     cpt-cypilot-feature-pr-workflows
     cpt-cypilot-feature-advanced-sdlc
@@ -882,4 +882,4 @@ cpt-cypilot-feature-core-infra
 - `cpt-cypilot-feature-v2-v3-migration` requires `cpt-cypilot-feature-core-infra` and `cpt-cypilot-feature-traceability-validation`: migration needs v3 infrastructure and validation to verify completeness
 - `cpt-cypilot-feature-workspace` requires `cpt-cypilot-feature-core-infra` and `cpt-cypilot-feature-traceability-validation`: workspace federation builds on core context loading and extends cross-repo ID resolution in the traceability engine
 - `cpt-cypilot-feature-ralphex-delegation` requires `cpt-cypilot-feature-execution-plans` and `cpt-cypilot-feature-version-config`: delegation compiles exported plans from Cypilot's authoritative decomposition model and persists ralphex integration settings via the config manager
-- SDLC-specific features (F4, F6, F9) have been extracted to `cyberfabric/cyber-pilot-kit-sdlc` per `cpt-cypilot-adr-extract-sdlc-kit`
+- SDLC-specific features (F4, F6, F9) have been extracted to `constructorfabric/cyber-pilot-kit-sdlc` per `cpt-cypilot-adr-extract-sdlc-kit`

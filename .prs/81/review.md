@@ -19,15 +19,15 @@ Well-architected feature implementation with comprehensive test coverage (3630 n
 
 | # | Concern | Relevance | Addressed? |
 |---|---------|-----------|------------|
-| 1 | [Command reference missing `--output` and `--adapter` options](https://github.com/cyberfabric/cyber-pilot/pull/81#discussion_r2864045534) | **Valid** — doc completeness | ✅ Yes (commit 6028a4d) |
-| 2 | [CLISPEC command blocks need ARGUMENTS section and type normalization](https://github.com/cyberfabric/cyber-pilot/pull/81#discussion_r2871221335) | **Valid** — spec grammar | ✅ Yes |
-| 3 | [CLISPEC version banner mismatch (1.0 vs 1.2)](https://github.com/cyberfabric/cyber-pilot/pull/81#discussion_r2871221341) | **Valid** — consistency | ✅ Yes (commit 53f02bf) |
-| 4 | [list_ids.py: `--source` filter logic incomplete](https://github.com/cyberfabric/cyber-pilot/pull/81#discussion_r2871653011) | **Valid** — functionality | ✅ Yes |
-| 5 | [context.py: Add `@cpt-*` markers to workspace logic](https://github.com/cyberfabric/cyber-pilot/pull/81#discussion_r2871653017) | **Valid** — traceability | ✅ Yes (commit b456721) |
-| 6 | [context.py: Per-file coverage below 90% gate](https://github.com/cyberfabric/cyber-pilot/pull/81#discussion_r2871653020) | **Valid** — CI gate | ✅ Yes (coverage now passes) |
-| 7 | [context.py: Blind `except Exception` in scan loops](https://github.com/cyberfabric/cyber-pilot/pull/81#discussion_r2871653023) | **Valid** — error handling | ✅ Yes |
-| 8 | [workspace.schema.json: Missing `default_branch` in resolve_config](https://github.com/cyberfabric/cyber-pilot/pull/81#discussion_r2927125198) | **Valid** — schema completeness | ❌ No |
-| 9 | [adapter_info.py: Avoid eager git clone in `info` command](https://github.com/cyberfabric/cyber-pilot/pull/81#discussion_r2927125202) | **Valid** — side effects | ✅ Yes (commits ea38fb8–0cedd3e) |
+| 1 | [Command reference missing `--output` and `--adapter` options](https://github.com/constructorfabric/cyber-pilot/pull/81#discussion_r2864045534) | **Valid** — doc completeness | ✅ Yes (commit 6028a4d) |
+| 2 | [CLISPEC command blocks need ARGUMENTS section and type normalization](https://github.com/constructorfabric/cyber-pilot/pull/81#discussion_r2871221335) | **Valid** — spec grammar | ✅ Yes |
+| 3 | [CLISPEC version banner mismatch (1.0 vs 1.2)](https://github.com/constructorfabric/cyber-pilot/pull/81#discussion_r2871221341) | **Valid** — consistency | ✅ Yes (commit 53f02bf) |
+| 4 | [list_ids.py: `--source` filter logic incomplete](https://github.com/constructorfabric/cyber-pilot/pull/81#discussion_r2871653011) | **Valid** — functionality | ✅ Yes |
+| 5 | [context.py: Add `@cpt-*` markers to workspace logic](https://github.com/constructorfabric/cyber-pilot/pull/81#discussion_r2871653017) | **Valid** — traceability | ✅ Yes (commit b456721) |
+| 6 | [context.py: Per-file coverage below 90% gate](https://github.com/constructorfabric/cyber-pilot/pull/81#discussion_r2871653020) | **Valid** — CI gate | ✅ Yes (coverage now passes) |
+| 7 | [context.py: Blind `except Exception` in scan loops](https://github.com/constructorfabric/cyber-pilot/pull/81#discussion_r2871653023) | **Valid** — error handling | ✅ Yes |
+| 8 | [workspace.schema.json: Missing `default_branch` in resolve_config](https://github.com/constructorfabric/cyber-pilot/pull/81#discussion_r2927125198) | **Valid** — schema completeness | ❌ No |
+| 9 | [adapter_info.py: Avoid eager git clone in `info` command](https://github.com/constructorfabric/cyber-pilot/pull/81#discussion_r2927125202) | **Valid** — side effects | ✅ Yes (commits ea38fb8–0cedd3e) |
 
 **Summary**: 98 resolved threads, 2 unresolved. The unresolved `default_branch` schema issue is minor — the feature works without it, and per-source `branch` fields cover the use case. The other unresolved thread is a duplicate.
 

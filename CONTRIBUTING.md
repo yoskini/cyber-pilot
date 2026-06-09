@@ -45,7 +45,7 @@ Thank you for your interest in contributing to Cyber Pilot! This guide covers th
 
 ```bash
 # Clone the repo
-git clone https://github.com/cyberfabric/cyber-pilot.git
+git clone https://github.com/constructorfabric/cyber-pilot.git
 cd cyber-pilot
 
 # Install the cpt/cypilot CLI proxy from local source

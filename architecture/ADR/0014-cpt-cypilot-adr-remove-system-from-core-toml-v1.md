@@ -167,7 +167,7 @@ kit = "sdlc"
 format = "Cypilot"
 path = "config/kits/sdlc"
 version = "1.0.0"
-source = "github:cyberfabric/cyber-pilot-kit-sdlc"
+source = "github:constructorfabric/cyber-pilot-kit-sdlc"
 ```
 
 **After**:
@@ -179,7 +179,7 @@ project_root = ".."
 format = "Cypilot"
 path = "config/kits/sdlc"
 version = "1.0.0"
-source = "github:cyberfabric/cyber-pilot-kit-sdlc"
+source = "github:constructorfabric/cyber-pilot-kit-sdlc"
 ```
 
 ## Traceability

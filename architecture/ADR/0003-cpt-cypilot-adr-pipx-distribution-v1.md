@@ -46,7 +46,7 @@ Cypilot needs a global installation mechanism that makes the CLI available syste
 
 ## Decision Outcome
 
-Chosen: **pipx** (`pipx install git+https://github.com/cyberfabric/cyber-pilot.git`).
+Chosen: **pipx** (`pipx install git+https://github.com/constructorfabric/cyber-pilot.git`).
 
 ### Consequences
 

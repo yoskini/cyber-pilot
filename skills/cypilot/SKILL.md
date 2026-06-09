@@ -97,7 +97,7 @@ Run before Protocol Guard when `{cypilot_mode}` is `on`:
 2. Otherwise `{cpt_cmd} = python3 {cypilot_path}/.core/skills/cypilot/scripts/cypilot.py`, `{cpt_installed} = false`
 3. If `{cpt_installed}` is `false` and the marker file `~/.cypilot/cache/cpt-prompt-dismissed` does not exist, display this prompt verbatim and wait for input:
    `Install cpt to enable the short 'cpt' command? Reply 'yes' or 'no' [y/N]:`
-   - `y` or `yes` (case-insensitive) → run `pipx install git+https://github.com/cyberfabric/cyber-pilot.git`; on success set `{cpt_cmd} = cpt` and `{cpt_installed} = true`
+   - `y` or `yes` (case-insensitive) → run `pipx install git+https://github.com/constructorfabric/cyber-pilot.git`; on success set `{cpt_cmd} = cpt` and `{cpt_installed} = true`
    - `n` or `no` (case-insensitive) → decline; keep `{cpt_cmd} = python3 {cypilot_path}/.core/skills/cypilot/scripts/cypilot.py` and create the marker file `~/.cypilot/cache/cpt-prompt-dismissed` so the prompt is not shown again
    - Pressing Enter with no input → use the default `no` (the capital `N` in `[y/N]` indicates the default); treat as decline and create the marker file
    - `Ctrl+C` / interrupt → treat as decline/abort: do not install, create the marker file, and continue with the long-path invocation

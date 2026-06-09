@@ -1878,7 +1878,7 @@ class TestMigrateKitSources(unittest.TestCase):
         with TemporaryDirectory() as td:
             config = Path(td)
             toml_utils.dump({
-                "kits": {"sdlc": {"source": "github:cyberfabric/cyber-pilot-kit-sdlc"}},
+                "kits": {"sdlc": {"source": "github:constructorfabric/cyber-pilot-kit-sdlc"}},
             }, config / "core.toml")
             self.assertEqual(_migrate_kit_sources(config), {})
 
@@ -1892,10 +1892,10 @@ class TestMigrateKitSources(unittest.TestCase):
                 "kits": {"sdlc": {"path": "config/kits/sdlc"}},
             }, config / "core.toml")
             result = _migrate_kit_sources(config)
-            self.assertEqual(result, {"sdlc": "github:cyberfabric/cyber-pilot-kit-sdlc"})
+            self.assertEqual(result, {"sdlc": "github:constructorfabric/cyber-pilot-kit-sdlc"})
             with open(config / "core.toml", "rb") as f:
                 data = tomllib.load(f)
-            self.assertEqual(data["kits"]["sdlc"]["source"], "github:cyberfabric/cyber-pilot-kit-sdlc")
+            self.assertEqual(data["kits"]["sdlc"]["source"], "github:constructorfabric/cyber-pilot-kit-sdlc")
 
     def test_unknown_kit_skipped(self):
         from cypilot.commands.update import _migrate_kit_sources
